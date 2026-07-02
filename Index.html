@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribbu Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="app">
+    <header>
+      <h1>Tribbu Calculator</h1>
+      <p>Calcula tus ganancias antes de salir</p>
+    </header>
+
+    <div id="map"></div>
+
+    <div id="map-btns">
+      <button class="btn-mapa" id="btn-origen-mapa">📍 Marcar origen</button>
+      <button class="btn-mapa" id="btn-destino-mapa">🏁 Marcar destino</button>
+    </div>
+
+    <div id="panel">
+      <div class="input-group">
+        <label>Origen</label>
+        <input type="text" id="origen" placeholder="Escribe o pulsa 'Marcar origen'..." />
+      </div>
+      <div class="input-group">
+        <label>Destino</label>
+        <input type="text" id="destino" placeholder="Escribe o pulsa 'Marcar destino'..." />
+      </div>
+
+      <div class="fila-dos">
+        <div class="input-group">
+          <label>Pasajeros</label>
+          <select id="pasajeros">
+            <option value="1">1 pasajero</option>
+            <option value="2">2 pasajeros</option>
+            <option value="3" selected>3 pasajeros</option>
+            <option value="4">4 pasajeros</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Hora de inicio</label>
+          <input type="time" id="hora-inicio" value="08:00" />
+        </div>
+      </div>
+
+      <button id="calcular-btn">Calcular ganancias</button>
+
+      <div id="resultado" class="oculto">
+
+        <div class="resultado-seccion">
+          <p class="seccion-titulo">📏 Ruta</p>
+          <div class="resultado-row">
+            <span>Distancia total</span>
+            <span id="res-distancia-total">–</span>
+          </div>
+          <div class="resultado-row">
+            <span>Tramos bonificados</span>
+            <span id="res-tramos-bonificados">–</span>
+          </div>
+          <div class="resultado-row">
+            <span>Pausas obligatorias</span>
+            <span id="res-pausas">–</span>
+          </div>
+        </div>
+
+        <div class="resultado-seccion">
+          <p class="seccion-titulo">💰 Ganancias</p>
+          <div class="resultado-row">
+            <span>Por trayecto / persona</span>
+            <span id="res-por-trayecto-persona">–</span>
+          </div>
+          <div class="resultado-row">
+            <span>Total viaje / persona</span>
+            <span id="res-total-persona">–</span>
+          </div>
+          <div class="resultado-row highlight">
+            <span>Total viaje completo</span>
+            <span id="res-total">–</span>
+          </div>
+        </div>
+
+        <div class="resultado-seccion">
+          <p class="seccion-titulo">🗺️ Detalle de tramos</p>
+          <div class="leyenda">
+            <span class="leyenda-item"><span class="dot verde"></span> Bonificado</span>
+            <span class="leyenda-item"><span class="dot rojo"></span> Sin bonificación</span>
+          </div>
+          <div id="res-tramos-detalle"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyApgd-xG4xS8VH_z9gfsxG9sz37G7t-hQ4&libraries=places&callback=initMap" async defer></script>
+</body>
+</html>

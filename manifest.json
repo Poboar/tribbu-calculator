@@ -1,0 +1,22 @@
+{
+  "name": "Tribbu Calculator",
+  "short_name": "Tribbu",
+  "description": "Calcula tus ganancias en Tribbu antes de salir",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1DB954",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/1DB954/ffffff?text=T",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/1DB954/ffffff?text=T",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
